@@ -139,7 +139,7 @@ namespace NumberWizard
 
         private void ShowWhatIsLeft()
         {
-            var all = Wizard.Highest - Wizard.Lowest + 1f;
+            const float all = Wizard.Highest - Wizard.Lowest + 1f;
             var found = Step == Step.Found;
             low.To(((found ? Wizard.Guess : Wizard.Low) - Wizard.Lowest) / all);
             high.To(((found ? Wizard.Guess : Wizard.High) - Wizard.Lowest + 1) / all);
