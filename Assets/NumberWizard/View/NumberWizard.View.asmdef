@@ -1,0 +1,5 @@
+{
+    "name": "NumberWizard.View",
+    "rootNamespace": "NumberWizard",
+    "references": ["Kit.Core", "Kit.Unity", "NumberWizard.Rules"]
+}
