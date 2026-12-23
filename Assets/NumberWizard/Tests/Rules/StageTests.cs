@@ -6,6 +6,8 @@ using NUnit.Framework;
 
 public class StageTests
 {
+    private static readonly Words[] Languages = { Words.Zh, Words.En };
+
     private static Stage New(Words words = null) => new Stage(Field.Fit(390f, 844f), words ?? Words.En, calm: false);
 
     private static Stage Asking()
@@ -22,6 +24,14 @@ public class StageTests
             stage.Advance(1f);
             Assert.That(stage.Choose(choice), Is.True, $"{choice} on {stage.Step}");
         }
+    }
+
+    [TestCaseSource(nameof(Languages))]
+    public void TheTitleNamesTheHighestNumberThatCanBeGuessed(Words words)
+    {
+        var stage = New(words);
+
+        Assert.That(stage.Limits, Does.Contain("1000"));
     }
 
     [Test]
