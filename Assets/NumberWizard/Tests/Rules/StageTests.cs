@@ -48,6 +48,20 @@ public class StageTests
         Assert.That((stage.Step, stage.Wizard.Guess, stage.Wizard.Tries), Is.EqualTo((Step.Asking, 500, 1)));
     }
 
+    [TestCase(Choice.Higher)]
+    [TestCase(Choice.Lower)]
+    public void ItNeverAsksForANumberThatWasTurnedDown(Choice always)
+    {
+        var stage = Asking();
+        var asked = new HashSet<int>();
+        while (stage.Step == Step.Asking)
+        {
+            Assert.That(asked.Add(stage.Wizard.Guess), Is.True, $"it asked for {stage.Wizard.Guess} twice");
+            Choose(stage, always);
+        }
+        Assert.That(ChoicesOn(stage), Is.EqualTo(new[] { Choice.Again }));
+    }
+
     [Test]
     public void ASecondTapOnTheTitleDoesNotAnswerTheFirstGuess()
     {
