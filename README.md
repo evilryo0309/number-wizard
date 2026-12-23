@@ -2,6 +2,8 @@
 
 > A 2017 Unity practice game, remade in 2026 as a small browser game: think of a number from 1 to 1000 and the computer finds it.
 
+**[在瀏覽器裡玩](https://evilryo0309.github.io/demos/number-wizard/)** · [Play in English](https://evilryo0309.github.io/demos/number-wizard/?lang=en) · [作品頁 Work page](https://evilryo0309.github.io/work/first-steps-in-unity/) · [自己跑 Run it yourself](#自己跑)
+
 2017 年上 Unity 課時做的第一個練習，2026 年重做成瀏覽器小遊戲。玩法一樣：你在心裡想一個 1 到 1000 的數字，電腦每次猜剩下範圍的正中間，最多十次就猜到。原作只在 Unity 的 Console 視窗印文字，現在有畫面，手機也能玩。
 
 ![電腦一次砍掉一半的數字，琥珀色是剩下的範圍](docs/play.gif)
