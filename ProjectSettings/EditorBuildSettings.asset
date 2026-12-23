@@ -4,4 +4,8 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/NumberWizard/NumberWizard.unity
+    guid: a77ab78e7d178c4ac98a4abe1af09fd4
+  m_configObjects: {}
