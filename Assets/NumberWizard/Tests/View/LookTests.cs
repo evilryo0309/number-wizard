@@ -8,7 +8,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using Stage = NumberWizard.Stage;
 
-/// <summary>Plays a game to its end and draws every screen into Logs/looks, so a change can be seen without a build.</summary>
+/// <summary>Plays a game to both of its ends and draws every screen into Logs/looks, so a change can be seen without a build.</summary>
 public class LookTests
 {
     [Test]
@@ -49,6 +49,9 @@ public class LookTests
             Choose(Choice.Yes);
             Shoot("found", 0.3f);
             Shoot("end", 1.5f);
+            Choose(Choice.Again, Choice.Start);
+            while (stage.Step == Step.Asking) Choose(Choice.Higher);
+            Shoot("stuck", 1f);
         }
         finally
         {

@@ -59,6 +59,7 @@ public class StageTests
             Assert.That(asked.Add(stage.Wizard.Guess), Is.True, $"it asked for {stage.Wizard.Guess} twice");
             Choose(stage, always);
         }
+        Assert.That(stage.Step, Is.EqualTo(Step.Stuck));
         Assert.That(ChoicesOn(stage), Is.EqualTo(new[] { Choice.Again }));
     }
 
@@ -91,6 +92,22 @@ public class StageTests
         Assert.That(ChoicesOn(stage), Is.EqualTo(new[] { Choice.Lower, Choice.Higher, Choice.Yes }));
         Choose(stage, Choice.Yes);
         Assert.That(ChoicesOn(stage), Is.EqualTo(new[] { Choice.Again }));
+    }
+
+    [Test]
+    public void TheRingKeepsOnlyTheNumbersThatFitTheAnswers()
+    {
+        var stage = Asking();
+        Choose(stage, Choice.Higher, Choice.Lower);
+        stage.Advance(1f);
+
+        // Above 500 and below 750.
+        Assert.That(stage.Low, Is.EqualTo(0.5f).Within(0.001f));
+        Assert.That(stage.High, Is.EqualTo(0.749f).Within(0.001f));
+
+        Choose(stage, Choice.Yes);
+        stage.Advance(1f);
+        Assert.That((stage.Low, stage.High), Is.EqualTo((0.624f, 0.625f)));
     }
 
     private static IEnumerable<Choice> ChoicesOn(Stage stage) => stage.Buttons.Select(button => button.Choice);

@@ -7,7 +7,7 @@ namespace NumberWizard
     {
         public string Subtitle, Pick, Limits, Start;
         public string Question, Count, Lower, Higher, Yes, Keys;
-        public string Found, FoundIn, Again;
+        public string Found, FoundIn, Stuck, StuckWhy, Again;
 
         /// <summary>True when the words are Chinese and need the Chinese title font.</summary>
         public bool Chinese;
@@ -29,6 +29,8 @@ namespace NumberWizard
             Keys = "↓ 比它小　↑ 比它大　Enter 就是它",
             Found = "我猜到了",
             FoundIn = "猜了 {0} 次",
+            Stuck = "對不上",
+            StuckWhy = "照你的回答，沒有數字剩下了",
             Again = "再玩一次",
         };
 
@@ -46,6 +48,8 @@ namespace NumberWizard
             Keys = "↓ lower, ↑ higher, Enter that's it",
             Found = "I WON!",
             FoundIn = "Guesses: {0}",
+            Stuck = "NO MATCH",
+            StuckWhy = "No number fits all of your answers",
             Again = "PLAY AGAIN",
         };
     }

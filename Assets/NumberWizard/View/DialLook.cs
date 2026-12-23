@@ -48,13 +48,13 @@ namespace NumberWizard
             shapes.Ring(x, y, radius * Middle, radius * (1f - Inner), DialInk.ThenDark);
 
             float from = Angle(stage.Low), to = Angle(stage.High), thin = Mathf.Max(0f, Sliver - (to - from)) / 2f;
-            shapes.Arc(x, y, radius * Middle, from - thin, to + thin, radius * (1f - Inner), DialInk.Now);
+            if (stage.Step != Step.Stuck) shapes.Arc(x, y, radius * Middle, from - thin, to + thin, radius * (1f - Inner), DialInk.Now);
 
             shapes.Ring(x, y, radius + 9f, 1.5f, DialInk.Tick);
             for (var i = 0; i < 40; i++)
                 Dial.TickMark(shapes, x, y, Angle(i / 40f), radius + 9f, radius + (i % 10 == 0 ? 22f : 14f), 1.5f, DialInk.Tick);
             var found = stage.Step == Step.Found;
-            var ink = found ? DialInk.Now : DialInk.Light;
+            var ink = found ? DialInk.Now : stage.Step == Step.Stuck ? DialInk.Tick : DialInk.Light;
             if (stage.Step != Step.Title) Dial.TickMark(shapes, x, y, Angle(stage.Hand), radius * Inner - 6f, radius + 22f, found ? 8f : 4f, ink);
             pen.Digits(stage.Digits, x, y, radius * 0.42f, radius * 1.16f, ink);
         }
@@ -80,6 +80,10 @@ namespace NumberWizard
                 case Step.Found:
                     pen.Title(words.Found, x, y, 52f, widest, stage.Age - 0.35f, DialInk.Now);
                     if (stage.Age > 0.8f) pen.Body(stage.Count, x, y + 38f, 16f, widest, quiet);
+                    return;
+                case Step.Stuck:
+                    pen.Title(words.Stuck, x, y, 52f, widest, stage.Age, DialInk.Then);
+                    pen.Body(words.StuckWhy, x, y + 38f, 16f, widest, quiet);
                     return;
             }
         }

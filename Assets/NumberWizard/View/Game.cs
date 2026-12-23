@@ -34,7 +34,7 @@ namespace NumberWizard
             painter = new Painter(paint);
             look = new DialLook(painter, fonts);
             speaker = new Speaker(gameObject) { Muted = stage.Muted };
-            foreach (var sound in new[] { Chimes.Tap, Chimes.Up, Chimes.Down, Chimes.Won }) speaker.Prepare(sound);
+            foreach (var sound in new[] { Chimes.Tap, Chimes.Up, Chimes.Down, Chimes.Won, Chimes.Lost }) speaker.Prepare(sound);
             probed = WebPage.Query("probe") != null;
             WebPage.SleepWhenHidden();
         }
@@ -85,6 +85,7 @@ namespace NumberWizard
         private Sound SoundOf(Choice choice)
         {
             if (stage.Step == Step.Found) return Chimes.Won;
+            if (stage.Step == Step.Stuck) return Chimes.Lost;
             return choice == Choice.Higher ? Chimes.Up : choice == Choice.Lower ? Chimes.Down : Chimes.Tap;
         }
 

@@ -5,7 +5,7 @@ using Kit;
 
 namespace NumberWizard
 {
-    public enum Step { Title, Asking, Found }
+    public enum Step { Title, Asking, Found, Stuck }
 
     public enum Choice { Start, Lower, Higher, Yes, Again }
 
@@ -115,12 +115,14 @@ namespace NumberWizard
                     Enter(Step.Found);
                     break;
                 case (Step.Found, Choice.Again):
+                case (Step.Stuck, Choice.Again):
                     Wizard = new Wizard();
                     Enter(Step.Title);
                     break;
                 default:
                     return false;
             }
+            if (Wizard.Stuck) Enter(Step.Stuck);
             Digits.Show(Step == Step.Title ? FirstYear : Wizard.Guess);
             ShowWhatIsLeft();
             return true;

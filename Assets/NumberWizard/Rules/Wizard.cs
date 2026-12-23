@@ -9,9 +9,12 @@ namespace NumberWizard
         // Halving rounds down, so the highest number is never guessed unless the range ends one above it.
         private int min = Lowest, max = Highest + 1;
 
-        /// <summary>The numbers it still halves.</summary>
-        public int Low => min;
+        /// <summary>The numbers that fit every answer so far.</summary>
+        public int Low { get; private set; } = Lowest;
         public int High => max - 1;
+
+        /// <summary>True when the answers leave no number, so at least one of them was wrong.</summary>
+        public bool Stuck => Low > High;
 
         public int Guess { get; private set; } = 500;
         public int Tries { get; private set; } = 1;
@@ -19,6 +22,7 @@ namespace NumberWizard
         public void Higher()
         {
             min = Guess;
+            Low = Guess + 1;
             NextGuess();
         }
 
@@ -30,6 +34,7 @@ namespace NumberWizard
 
         private void NextGuess()
         {
+            if (Stuck) return;
             Guess = (min + max) / 2;
             Tries++;
         }
