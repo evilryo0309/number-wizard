@@ -40,8 +40,8 @@ namespace NumberWizard
                 DialX = field.Width * 0.28f;
                 DialY = field.Height / 2f;
                 DialRadius = Math.Min(158f, field.Height / 2f - 30f);
-                TextX = field.Width * 0.755f;
-                width = Math.Min(360f, field.Width * 0.4f);
+                TextX = field.Width * 0.76f;
+                width = Math.Min(380f, field.Width * 0.41f);
                 bottom = field.Height - 20f;
                 Headline = field.Height * 0.31f;
                 Lines = field.Height - 170f;
@@ -51,7 +51,7 @@ namespace NumberWizard
                 DialX = field.Width * 0.32f;
                 DialY = field.Height * 0.52f;
                 DialRadius = 158f;
-                TextX = field.Width * 0.755f;
+                TextX = field.Width * 0.76f;
                 width = Math.Min(340f, field.Width * 0.36f);
                 bottom = 428f;
                 Headline = 136f;
