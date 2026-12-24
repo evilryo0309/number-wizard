@@ -22,4 +22,10 @@ public class FieldTests
 
         Assert.That((field.Tall, field.Width, field.Height), Is.EqualTo((tall, fieldWidth, fieldHeight)));
     }
+
+    [TestCase(844f, 390f, true)]
+    [TestCase(1440f, 479f, true)]
+    [TestCase(1440f, 480f, false)]
+    [TestCase(390f, 460f, false)]
+    public void OnlyAWideWindowOfLittleHeightIsLow(float width, float height, bool low) => Assert.That(Field.Fit(width, height).Low, Is.EqualTo(low));
 }
