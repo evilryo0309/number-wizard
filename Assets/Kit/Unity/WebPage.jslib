@@ -6,6 +6,11 @@ mergeInto(LibraryManager.library, {
   KitFingerFirst: function () {
     return window.matchMedia('(pointer: coarse)').matches ? 1 : 0
   },
+  // The template gives Unity at most two screen pixels for each pixel of the page, so the canvas is asked and not the window.
+  KitPixelRatio: function () {
+    var canvas = Module.canvas
+    return canvas.clientWidth ? canvas.width / canvas.clientWidth : 1
+  },
   KitShareState: function (json) {
     window.gameState = UTF8ToString(json)
   },

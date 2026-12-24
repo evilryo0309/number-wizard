@@ -67,10 +67,10 @@ namespace NumberWizard
             switch (stage.Step)
             {
                 case Step.Title:
-                    for (var i = 0; i < Words.Name.Count; i++) pen.Name(Words.Name[i], x, y - 8f + i * 46f, 50f);
-                    pen.Body(words.Subtitle, x, y + 66f, 15f, widest, DialInk.Then);
-                    pen.Body(words.Pick, x, layout.Lines, 16f, widest, DialInk.Light);
-                    pen.Body(stage.Limits, x, layout.Lines + 26f, 16f, widest, quiet);
+                    for (var i = 0; i < Words.Name.Count; i++) pen.Name(Words.Name[i], x, layout.Name + i * layout.NameSize * 0.92f, layout.NameSize);
+                    pen.Body(words.Subtitle, x, layout.Name + layout.NameSize * (layout.Field.Low ? 1.6f : 1.48f), 15f, widest, DialInk.Then);
+                    var next = pen.Body(words.Pick, x, layout.Lines, 16f, widest, DialInk.Light);
+                    pen.Body(stage.Limits, x, next, 16f, widest, quiet);
                     return;
                 case Step.Asking:
                     pen.Title(words.Question, x, y, 40f, widest, stage.Age, DialInk.Light);

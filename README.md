@@ -10,7 +10,7 @@
 
 ## 玩法
 
-- 手機：按畫面上的「比它小」、「比它大」和「就是它」。
+- 手機：按畫面上的「比它小」、「比它大」和「就是它」。直拿、橫拿都能玩。
 - 電腦：方向鍵 ↓ 是比它小，↑ 是比它大，Enter 是猜中。滑鼠也可以。M 鍵關掉聲音。
 - 琥珀色是剩下的數字，白色指針是現在這一猜。
 - 系統設定「減少動態」時，沒有碎片和轉場。
@@ -62,7 +62,7 @@ node tools/play.mjs ../web --keys           # 換成鍵盤再玩一次
 
 ## In English
 
-The first practice game from a Unity course, made in 2017 and remade in 2026. The game is the same: think of a number from 1 to 1000, answer higher or lower, and the computer finds it by halving what is left. The original only printed text in the Unity editor. This one has a screen, runs in a browser on a phone or a computer, and says so when no number fits your answers. The rules live in assemblies that cannot reference Unity. Add `?lang=en` to the address to play in English.
+The first practice game from a Unity course, made in 2017 and remade in 2026. The game is the same: think of a number from 1 to 1000, answer higher or lower, and the computer finds it by halving what is left. The original only printed text in the Unity editor. This one has a screen, runs in a browser on a phone held either way or on a computer, and says so when no number fits your answers. The rules live in assemblies that cannot reference Unity. Add `?lang=en` to the address to play in English.
 
 ## 致謝 Credits
 

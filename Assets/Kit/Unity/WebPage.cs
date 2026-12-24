@@ -16,6 +16,7 @@ namespace Kit
         [DllImport("__Internal")] private static extern int KitFingerFirst();
         [DllImport("__Internal")] private static extern void KitShareState(string json);
         [DllImport("__Internal")] private static extern void KitSleepWhenHidden();
+        [DllImport("__Internal")] private static extern float KitPixelRatio();
 
         public static bool ReducedMotion => KitReducedMotion() != 0;
 
@@ -26,11 +27,15 @@ namespace Kit
         public static void ShareState(string json) => KitShareState(json);
 
         public static void SleepWhenHidden() => KitSleepWhenHidden();
+
+        /// <summary>Screen pixels in one pixel of the page.</summary>
+        public static float PixelRatio => KitPixelRatio();
 #else
         public static bool ReducedMotion => false;
         public static bool FingerFirst => false;
         public static void ShareState(string json) { }
         public static void SleepWhenHidden() { }
+        public static float PixelRatio => 1f;
 #endif
     }
 }
