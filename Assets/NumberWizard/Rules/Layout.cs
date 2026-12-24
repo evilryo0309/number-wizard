@@ -51,7 +51,7 @@ namespace NumberWizard
                 DialX = field.Width * 0.32f;
                 DialY = field.Height * 0.52f;
                 DialRadius = 158f;
-                TextX = field.Width * 0.76f;
+                TextX = field.Width * 0.755f;
                 width = Math.Min(340f, field.Width * 0.36f);
                 bottom = 428f;
                 Headline = 136f;
