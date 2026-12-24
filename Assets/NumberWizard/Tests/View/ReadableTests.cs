@@ -24,12 +24,12 @@ public class ReadableTests
     };
 
     [Test]
-    public void EveryWordCanBeReadOnAPhone([ValueSource(nameof(Phones))] Vector2Int phone, [Values] bool chinese)
+    public void EveryWordCanBeReadOnAPhone([ValueSource(nameof(Phones))] Vector2Int phone, [Values] bool chinese, [Values] bool touch)
     {
         var fonts = FontsInTheBuild();
         var field = Field.Fit(phone.x, phone.y);
         var view = View.Fit(phone.x, phone.y, field.Width, field.Height);
-        var stage = new Stage(field, chinese ? Words.Zh : Words.En, calm: false) { Touch = true };
+        var stage = new Stage(field, chinese ? Words.Zh : Words.En, calm: false) { Touch = touch };
         using var painter = new Painter(Shader.Find("Kit/Paint"));
         var look = new DialLook(painter, fonts);
         var reader = new LetterReader(painter, fonts.Sans, fonts.Serif, fonts.Wide);

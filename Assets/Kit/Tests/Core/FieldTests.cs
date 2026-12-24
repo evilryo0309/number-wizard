@@ -12,7 +12,7 @@ public class FieldTests
     [TestCase(768f, 1024f, true, 570f, 760f)]
     [TestCase(960f, 480f, false, 1080f, 540f)]
     [TestCase(844f, 390f, false, 844f, 390f)]
-    [TestCase(844f, 346f, false, 844f, 346f)]
+    [TestCase(865f, 346f, false, 865f, 346f)]
     [TestCase(900f, 450f, false, 800f, 400f)]
     [TestCase(500f, 250f, false, 640f, 320f)]
     [TestCase(400f, 300f, false, 620f, 320f)]

@@ -16,4 +16,7 @@ public class ProbeTests
 
     [Test]
     public void ALineBreakStaysInsideTheQuotes() => Assert.That(Probe.Quote("a\nb"), Is.EqualTo("\"a\\nb\""));
+
+    [Test]
+    public void TheFieldTellsItsSize() => Assert.That(Probe.Size(Field.Fit(865f, 346f)), Is.EqualTo("\"width\":865.0,\"height\":346.0"));
 }
