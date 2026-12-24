@@ -49,6 +49,14 @@ public class ParagraphTests
         Assert.That(lines.Select(line => (line.Start, line.Length)), Is.EqualTo(new[] { (0, 6), (7, 6) }));
     }
 
+    [Test]
+    public void ALineThatWrapsLeavesNoWordOnItsOwn()
+    {
+        var (_, lines) = Paragraph.Fit("aaaa bbbb cccc d", 10f, 9f, 14f, Measure);
+
+        Assert.That(lines.Select(line => (line.Start, line.Length)), Is.EqualTo(new[] { (0, 9), (10, 6) }));
+    }
+
     /// <summary>Every character is a tenth of the size of the font.</summary>
     private static float Measure(string text, float size) => text.Length * size / 10f;
 }
