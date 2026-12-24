@@ -14,6 +14,9 @@ namespace Kit
         public static string Buttons<T>(IEnumerable<Button<T>> buttons, View view) where T : struct =>
             "[" + string.Join(",", buttons.Select(button => Describe(button, view))) + "]";
 
+        public static string Size(in Field field) =>
+            FormattableString.Invariant($"\"width\":{field.Width:0.0},\"height\":{field.Height:0.0}");
+
         private static string Describe<T>(in Button<T> button, in View view) where T : struct
         {
             var x = (button.Zone.X - view.Left) / (view.Right - view.Left);

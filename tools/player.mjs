@@ -36,9 +36,9 @@ export async function run(play) {
     return;
   }
 
-  const [width, height] = (options.size ?? (options.keys ? '1440x900' : '390x844')).split('x').map(Number);
-  const screen = { width, height, deviceScaleFactor: Number(options.scale), mobile: !options.keys };
-  const page = await openPage(buildDir, { readyText: '[unity-web] ready', query: `?probe&lang=${options.lang}`, screen });
+  let [width, height] = (options.size ?? (options.keys ? '1440x900' : '390x844')).split('x').map(Number);
+  const screenNow = () => ({ width, height, deviceScaleFactor: Number(options.scale), mobile: !options.keys });
+  const page = await openPage(buildDir, { readyText: '[unity-web] ready', query: `?probe&lang=${options.lang}`, screen: screenNow() });
   const state = async () => JSON.parse((await page.evaluate('window.gameState')) ?? 'null');
 
   async function until(what, test, timeoutMs = 5000) {
@@ -87,6 +87,18 @@ export async function run(play) {
     },
     async picture(name) {
       if (options.pictures) await page.screenshot(join(options.pictures, `${name}.png`));
+    },
+    /** Turns the phone and turns it back, and checks that the screen fills it each time. A film stays as it is. */
+    async turn() {
+      if (options.keys || options.record) return;
+      for (const name of ['turned', 'turned-back']) {
+        [width, height] = [height, width];
+        await page.resize(screenNow());
+        await until('the screen to fill the turned phone', (now) => now.width > now.height === width > height);
+        await sleep(300);
+        await game.picture(name);
+      }
+      console.log('turned the phone and turned it back');
     },
   };
 

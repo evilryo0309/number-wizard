@@ -131,7 +131,7 @@ namespace NumberWizard
         /// <summary>The game as JSON, for tools/play.mjs.</summary>
         public string Describe(in View view) =>
             FormattableString.Invariant($"{{\"step\":\"{Step}\",\"guess\":{Wizard.Guess},\"tries\":{Wizard.Tries},\"ready\":{(ButtonShare < 1f ? "false" : "true")},") +
-            $"\"limits\":{Probe.Quote(Limits)},\"buttons\":{Probe.Buttons(Buttons, view)}}}";
+            $"\"limits\":{Probe.Quote(Limits)},{Probe.Size(Layout.Field)},\"buttons\":{Probe.Buttons(Buttons, view)}}}";
 
         private void Enter(Step step)
         {

@@ -159,6 +159,8 @@ export async function openPage(buildDir, { readyText, query = '', screen }) {
         while (!ready && Date.now() < deadline) await sleep(100);
         return ready;
       },
+      /** Turns the phone, or drags the window. */
+      resize: (next) => send('Emulation.setDeviceMetricsOverride', next),
       async evaluate(expression) {
         const { result } = await send('Runtime.evaluate', { expression, returnByValue: true });
         return result.value;

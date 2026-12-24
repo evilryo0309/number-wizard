@@ -17,6 +17,10 @@ namespace Kit
     /// <summary>Writes in the type of the dial look, and draws the sky, the buttons and the way in.</summary>
     public readonly struct DialPen
     {
+        /// <summary>The smallest size for text that is read and not only glanced at, in pixels of the page.</summary>
+        public const float Readable = 16f;
+
+        private const float Leading = 1.625f;
         private const float MuteInset = 30f, MuteReach = 28f;
 
         private readonly DialFonts fonts;
@@ -56,9 +60,23 @@ namespace Kit
 
         public void Name(string text, float x, float baseline, float size) => Painter.Text(fonts.Wide, text, x, baseline, size, DialInk.Light);
 
-        /// <summary>One line of small text, made smaller when it is wider than <paramref name="widest"/>.</summary>
-        public void Body(string text, float x, float baseline, float size, float widest, Ink ink) =>
-            Painter.Text(fonts.Sans, text, x, baseline, size * Mathf.Min(1f, widest / Painter.Measure(fonts.Sans, text, size)), ink);
+        /// <summary>
+        /// Small text, never smaller than <see cref="Readable"/> pixels of the page. It is on one line where that fits
+        /// <paramref name="widest"/>, and on more where it does not.
+        /// </summary>
+        /// <returns>The baseline for a line under it.</returns>
+        public float Body(string text, float x, float baseline, float size, float widest, Ink ink)
+        {
+            var (painter, font) = (Painter, fonts.Sans);
+            var smallest = painter.View.AtLeast(0f, Readable);
+            var (fitted, lines) = Paragraph.Fit(text, Mathf.Max(size, smallest), smallest, widest, (part, of) => painter.Measure(font, part, of));
+            foreach (var line in lines)
+            {
+                painter.Text(font, text.Substring(line.Start, line.Length), x, baseline, fitted, ink);
+                baseline += fitted * Leading;
+            }
+            return baseline;
+        }
 
         /// <summary>A headline that rises into place.</summary>
         public void Title(string text, float x, float baseline, float size, float widest, float age, Ink ink)
@@ -103,7 +121,8 @@ namespace Kit
         public void Mute(bool muted)
         {
             var ink = DialInk.Light.Fade(0.75f);
-            Shapes.Push(Painter.View.Right - MuteInset, Painter.View.Top + MuteInset);
+            var (view, unit) = (Painter.View, Painter.View.Unit);
+            Shapes.Push(view.Right - MuteInset * unit, view.Top + MuteInset * unit, 0f, unit);
             Shapes.Poly(ink, -10f, -4f, -5f, -4f, 1f, -9f, 1f, 9f, -5f, 4f, -10f, 4f);
             if (muted) Shapes.Line(-11f, 11f, 11f, -11f, 2f, ink);
             else
@@ -116,8 +135,8 @@ namespace Kit
 
         public static bool MuteHolds(in View view, float x, float y)
         {
-            float dx = x - (view.Right - MuteInset), dy = y - (view.Top + MuteInset);
-            return dx * dx + dy * dy < MuteReach * MuteReach;
+            float dx = x - (view.Right - MuteInset * view.Unit), dy = y - (view.Top + MuteInset * view.Unit), reach = MuteReach * view.Unit;
+            return dx * dx + dy * dy < reach * reach;
         }
     }
 }

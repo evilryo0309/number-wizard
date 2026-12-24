@@ -1,5 +1,6 @@
 // Plays the web build in headless Chrome, by touch on a 390 px phone or with --keys on a computer. It thinks of a number
-// and answers truthfully until the game finds it, then starts again and answers "higher" until no number is left.
+// and answers truthfully until the game finds it, then starts again and answers "higher" until no number is left. It turns the
+// phone during the second guess.
 //
 //   node tools/play.mjs <buildDir> [--keys] [--lang en] [--size 390x844] [--calm] [--pictures <dir>] [--record <dir>]
 import { run } from './player.mjs';
@@ -28,6 +29,7 @@ await run(async (game) => {
     if (now.tries > 10) throw new Error(`${now.tries} guesses and still not ${NUMBER}`);
     await sleep(900);
     if (now.tries === 1 || now.tries === 4) await game.picture(`guess-${now.tries}`);
+    if (now.tries === 2) await game.turn();
     now = await answer(NUMBER > now.guess ? 'Higher' : 'Lower');
   }
   await sleep(900);

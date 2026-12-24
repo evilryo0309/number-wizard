@@ -17,16 +17,19 @@ namespace NumberWizard
         private Painter painter;
         private DialLook look;
         private Speaker speaker;
-        private Vector2Int screen;
+        /// <summary>Width and height in screen pixels, and how many of them are one pixel of the page.</summary>
+        private Vector3 screen;
         private bool probed;
 
-        private View View => View.Fit(screen.x, screen.y, stage.Layout.Field.Width, stage.Layout.Field.Height);
+        private static Vector3 ScreenNow => new Vector3(Screen.width, Screen.height, WebPage.PixelRatio);
+        private Field FieldNow => Field.Fit(screen.x / screen.z, screen.y / screen.z);
+        private View View => View.Fit(screen.x, screen.y, stage.Layout.Field.Width, stage.Layout.Field.Height, screen.z);
 
         private void Awake()
         {
-            screen = new Vector2Int(Screen.width, Screen.height);
+            screen = ScreenNow;
             var words = WebPage.Query("lang") == "en" ? Words.En : Words.Zh;
-            stage = new Stage(Field.Fit(screen.x, screen.y), words, WebPage.ReducedMotion)
+            stage = new Stage(FieldNow, words, WebPage.ReducedMotion)
             {
                 Touch = WebPage.FingerFirst,
                 Muted = PlayerPrefs.GetInt(MutedKey) == 1,
@@ -54,10 +57,10 @@ namespace NumberWizard
 
         private void FollowScreen()
         {
-            var now = new Vector2Int(Screen.width, Screen.height);
+            var now = ScreenNow;
             if (now == screen) return;
             screen = now;
-            stage.Resize(Field.Fit(now.x, now.y));
+            stage.Resize(FieldNow);
         }
 
         private Choice? ReadKeys()
